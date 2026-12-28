@@ -816,7 +816,7 @@ extension Screen {
         guard held.uncover(type.spoilers) else { return held.reason ?? "uncovered text" }
         held.retireRows()
         if let pins = painter.rowPins, !pins.update(self, on: held, again: step) { return held.reason ?? "pinned views" }
-        guard held.conceal(painter.concealedElements + (painter.flights?.concealed.filter(isShown) ?? [])), held.giveHolds() else { return held.reason ?? "views that the app hides or holds" }
+        guard held.conceal(painter.concealedElements + (painter.flights?.concealed.filter(isShown) ?? []) + (painter.presentedElements?() ?? [])), held.giveHolds() else { return held.reason ?? "views that the app hides or holds" }
         painter.pulses.removeSettled(at: time)
         guard held.followHost(painter.pulses) else { return held.reason ?? "motion of the app" }
         guard held.giveGlassPresses(of: self) else { return held.reason ?? "glass pressed by the app" }

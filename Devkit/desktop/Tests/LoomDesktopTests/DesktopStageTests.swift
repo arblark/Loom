@@ -3339,11 +3339,11 @@ final class DesktopStageTests: LayerWindowTestCase {
         XCTAssertEqual(try colors(here + there), ["green", "red", "blue", "red", "paper", "paper", "paper", "paper"])
         let host = try present(part, in: view)
         XCTAssertTrue(content.superview?.superview === host || content.superview === host)
-        XCTAssertEqual(try colors(here + there), ["yellow", "yellow", "yellow", "yellow", "green", "red", "blue", "red"])
+        XCTAssertEqual(try colors(here + there, settled: true), ["yellow", "yellow", "yellow", "yellow", "green", "red", "blue", "red"])
         host.frame.origin.x = 60
         XCTAssertEqual(try colors([(x: 65, y: 240), (x: 120, y: 240)]), ["green", "paper"])
         host.isHidden = true
-        XCTAssertEqual(try colors(here), ["yellow", "yellow", "yellow", "yellow"])
+        XCTAssertEqual(try colors(here, settled: true), ["yellow", "yellow", "yellow", "yellow"])
         host.isHidden = false
         view.setPresentationHosts([])
         XCTAssertEqual(try colors(here + there), ["green", "red", "blue", "red", "paper", "paper", "paper", "paper"])
